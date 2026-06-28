@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f6f7fb;
+  --foreground: #1a1530;
+  --muted: #6b6790;
+  --surface: #ffffff;
+  --surface-strong: #f0f1fb;
+  --border: #e6e6f2;
+  --primary: #6366f1;
+  --primary-strong: #4f46e5;
+  --primary-soft: #eef0ff;
+  --accent2: #d946ef;
+  --accent3: #06b6d4;
+  --warn: #f97316;
+  --danger: #ef4444;
+  --ring: rgba(99, 102, 241, 0.35);
+}
+
+.dark {
+  --background: #0c0a1a;
+  --foreground: #f3f1ff;
+  --muted: #9b95c4;
+  --surface: #161427;
+  --surface-strong: #211d3a;
+  --border: #2c2748;
+  --primary: #818cf8;
+  --primary-strong: #6366f1;
+  --primary-soft: #1d1b3a;
+  --accent2: #e879f9;
+  --accent3: #22d3ee;
+  --warn: #fb923c;
+  --danger: #fb7185;
+  --ring: rgba(129, 140, 248, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+body {
+  min-height: 100dvh;
+  margin: 0;
+  color: var(--foreground);
+  /* Vibrant mesh: a few soft radial blooms over the base background. */
+  background:
+    radial-gradient(40rem 40rem at 110% -10%, rgba(217, 70, 239, 0.16), transparent 60%),
+    radial-gradient(36rem 36rem at -10% 0%, rgba(99, 102, 241, 0.18), transparent 60%),
+    radial-gradient(34rem 34rem at 50% 120%, rgba(6, 182, 212, 0.14), transparent 60%),
+    var(--background);
+  background-attachment: fixed;
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--primary) 26%, transparent);
+}
+
+/* Frosted card surface. */
+.glass {
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.safe-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
